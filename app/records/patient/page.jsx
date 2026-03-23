@@ -65,7 +65,7 @@ export default function RecordsPage() {
 
   return (
     <ProtectedRoute>
-      <div className="flex min-h-screen bg-gray-100">
+      <div className="flex min-h-screen bg-gradient-to-br from-blue-50 to-blue-100">
         <Sidebar />
 
         <main className="flex-1 p-8">

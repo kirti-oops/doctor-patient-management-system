@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 import toast from "react-hot-toast";
 
+
 export default function Login() {
   const router = useRouter();
   const [form, setForm] = useState({
@@ -11,9 +12,8 @@ export default function Login() {
     password: "",
   });
 
-  
 
-  const handleSubmit = (e) => {
+const handleSubmit = (e) => {
     e.preventDefault();
 
     if (!form.email || !form.password) {
@@ -34,24 +34,28 @@ export default function Login() {
       return;
     }
     //  Store current logged in user
-    localStorage.setItem(
-      "currentUser",
-      JSON.stringify(user)
-    );
+   // store user based on role
+if (user.role === "doctor") {
+  localStorage.setItem("doctorUser", JSON.stringify(user));
+} else {
+  localStorage.setItem("patientUser", JSON.stringify(user));
+}
 
     toast.success("Login Successful ");
 
     //  Role Based Redirect (future ready)
-    if (user.role === "admin") {
-      router.push("/admin");
-    } else {
-      router.push("/dashboard");
+    if (user.role === "doctor") {
+      router.push("/doctor1/dashboard");
+    } else if(user.role==="patient"){
+      router.push("/patient/dashboard");
+
     }
 
    
   };
 
   return (
+   
     <div
       className="relative flex items-center justify-center min-h-screen bg-cover bg-center"
       style={{
@@ -130,5 +134,6 @@ export default function Login() {
         </form>
       </div>
     </div>
+  
   );
 }

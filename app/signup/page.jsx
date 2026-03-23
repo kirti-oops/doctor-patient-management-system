@@ -55,6 +55,7 @@ export default function Signup() {
     mobile: form.mobile,
     password: form.password,
    createdAt: new Date().toISOString(),
+   role:"patient",
   };
 
   // Save to localStorage
@@ -62,7 +63,7 @@ export default function Signup() {
 
   localStorage.setItem("users", JSON.stringify(updatedUsers));
   toast.success("Signup Successful");
-  router.push("/login");
+  router.push("/login/patient");
   };
 
   return (
@@ -141,7 +142,7 @@ export default function Signup() {
           <p className="text-center text-sm mt-4">
             Already have an account?{" "}
             <Link
-              href="/login"
+              href="/login/patient"
               className="text-blue-300 hover:text-blue-200 underline"
             >
               Login
